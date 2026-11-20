@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista Exercício 07 - Expressões Regulares</title>
+
+    <script src="js/script.js" defer></script>
+    <script src="jMaskWiFi/js/jMaskWiFi.js" defer></script>
+
+</head>
+<body>
+
+    <form>
+        <div>
+            <label for="">Data Nascimento</label>
+            <input type="text" id="txtDataNascimento" value="16/03/1990">
+            <input type="button" value="Validar" id="btnValidarNascimento">
+            <p id="validacaoNascimento"></p>
+        </div>
+       
+        <div>
+            <label for="">CPF</label>
+            <input type="text" id="txtCPF" onKeyPress="inserirMascara('txtCPF','xxx.xxx.xxx-xx')" value="009.005.836-64">
+            <input type="button" value="Validar" id="btnCPF">
+            <p id="validacaoCPF"></p>
+        </div>
+
+      
+        <div>
+            <label for="">Matricula Aluno</label>
+            <input type="text" id="txtMatricula" value="IFTM-123/123-A1">
+            <input type="button" value="Validar" id="btnMatricula">
+            <p id="validacaoMatricula"></p>
+        </div>
+
+        
+        <div>
+            <label for="">Disclipna</label>
+            <input type="text" id="txtDisciplina" onKeyPress="inserirMascara('txtDisciplina','MT-xx.xxx-IFTM')" value="mt-20.123-IFTM">
+            <input type="button" value="Validar" id="btnDisciplina">
+            <p id="validacaoDisciplina"></p>
+        </div>
+
+        <div>
+            <label for="">Disclipna 2.0</label>
+            <input type="text" id="txtDisciplina1" onKeyPress="inserirMascara('txtDisciplina1','MT-xx.xxx-IFTM')" value="MT-20.123-IFtm">
+            <input type="button" value="Validar" id="btnDisciplina1">
+            <p id="validacaoDisciplina1"></p>
+        </div>
+
+        <div>
+            <label for="">Disclipna 3.0</label>
+            <input type="text" id="txtDisciplina2" onKeyPress="inserirMascara('txtDisciplina2','M T-xx.xxx-I F T M')" value="MT-20.123-I F tm">
+            <input type="button" value="Validar" id="btnDisciplina2">
+            <p id="validacaoDisciplina2"></p>
+        </div>
+        
+        <div>
+            <label for="">Campus</label>
+            <input type="text" id="txtCampus" value="IFTM campus Uberlândia">
+            <input type="button" value="Validar" id="btnCampus">
+             <p id="validacaoCampus"></p>
+        </div>
+
+        
+        <div>
+            <label for="">Telefone</label>
+            <input type="text" id="txtTelefone" onKeyPress="inserirMascara('txtTelefone','+xx(xx)xxxxx-xxxx')" value="+55(34)99998-0000">
+            <input type="button" value="Validar" id="btnTelefone">
+            <p id="validacaoTelefone"></p>
+        </div>
+
+        <div>
+            <label for="">Telefone (versão 2)</label>
+            <input type="text" id="txtTelefone2" value="(034) 99998-0000">
+            <input type="button" value="Validar" id="btnTelefone2">
+            <p id="validacaoTelefone2"></p>
+        </div>
+
+        <div>
+            <label for="">Altura</label>
+            <input type="text" id="txtAltura" value="1,83">
+            <input type="button" value="Validar" id="btnAltura">
+             <p id="validacaoAltura"></p>
+        </div>
+
+        
+        <div>
+            <label for="">Faturamento</label>
+            <input type="text" id="txtFaturamento" value="R$1.500,7">
+            <input type="button" value="Validar" id="btnFaturamento">
+             <p id="validacaoFaturamento"></p>
+        </div>
+
+        
+        <div>
+            <label for="">Cronometro</label>
+            <input type="text" id="txtCronometro" onkeypress="inserirMascara('txtCronometro','HH:MM:SS:CC')" value="23:50:59:99">
+            <input type="button" value="Validar" id="btnCronometro">
+            <p id="validacaoCronometro"></p>
+        </div>
+
+        
+
+    </form>
+    
+</body>
+</html>
