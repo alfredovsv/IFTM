@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer type="module"></script>
+
+
+</head>
+<body>
+
+
+    <!--CONTAINER PARA CABEÇALHO-->
+   <header class="menu-superior">
+        <form action="formDificuldade">
+            <select name="" id="dificuldade">
+                <option value="2000" selected>Fácil</option>
+                <option value="1000">Média</option>
+                <option value="500">Difícil</option>
+            </select>
+        </form>
+
+        <form class="formBotoes">
+            <input type="button" value="Play" id="btnPlay">
+            <input type="button" value="Pause" id="btnPause">
+            <input type="button" value="Stop" id="btnStop">
+        </form>
+    </header>
+
+    <div class="boxNroAleatorio">
+        <p id="nroAleatorio">_</p>
+    </div>
+
+    <div class="boxResultado">
+        <p>Total: <span id="nroTotalPares">0</span></p>
+        <p>Tentativas: <span id="nroTentativas">0</span></p>
+        <p>Acertos: <span id="nroAcertos">0</span></p>
+        <p>Erros: <span id="nroErros">0</span></p>
+    </div>
+    
+</body>
+</html>
