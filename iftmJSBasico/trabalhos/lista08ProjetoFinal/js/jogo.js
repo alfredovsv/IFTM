@@ -21,7 +21,7 @@ document.getElementById("dificuldade").addEventListener("change", function (){
     pause();
 
     //chama o play de novo para alterar o tempo
-    play();
+    //play();
 });
 
 //ao clicar no número vamos informar se é par ou impar
@@ -42,6 +42,21 @@ document.getElementById("nroAleatorio").addEventListener("click", function (e){
 
     play();
 });
+
+//Stop, para o jogo, exite o resultado e volta para tela de login
+document.getElementById("btnStop").addEventListener("click", function (){
+
+    //Pausa o jogo
+    pause();
+
+    let par = document.getElementById("nroTotalPares").innerText;
+    let tentativas = document.getElementById("nroTentativas").innerText;
+    let erros = document.getElementById("nroErros").innerText;
+    let acertos = document.getElementById("nroAcertos").innerText;
+
+     alertWifi(`Você acerto ${acertos} de ${par} números pares exibitos!`, false, 0, "", 30, "login.html");
+
+})
 
 //Funcções
 function play () {

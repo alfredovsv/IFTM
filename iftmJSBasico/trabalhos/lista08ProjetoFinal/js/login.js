@@ -13,7 +13,7 @@ document.getElementById("btnEntrar").addEventListener("click", function(){
         if (listaUsuarios[i].username.toLowerCase() == username.toLowerCase() ){
             //Valida senha, se igual vamos jogar, se não mensagem de erro
             if(listaUsuarios[i].senha == senha){
-                 alertWifi(`Olá ${username.toUpperCase()}, vamos jogar!`, false, 0, "", 30, "");
+                 alertWifi(`Olá ${username.toUpperCase()}, vamos jogar!`, false, 0, "", 30, "jogo.html");
                  return;
             }else{
                 alertWifi(`Senha incorreta, tente novamente!`, false, 0, "", 30, "");
