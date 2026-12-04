@@ -79,7 +79,7 @@ document.getElementById("btnStop").addEventListener("click", function (){
     let erros = document.getElementById("nroErros").innerText;
     let acertos = document.getElementById("nroAcertos").innerText;
 
-     alertWifi(`Você acerto ${acertos} de ${par} números pares exibidos!`, false, 0, "", 30, "index.html");
+     alertWifi(`Você acertou ${acertos} de ${par} números pares exibidos!`, false, 0, "", 30, "index.html");
 
 })
 
