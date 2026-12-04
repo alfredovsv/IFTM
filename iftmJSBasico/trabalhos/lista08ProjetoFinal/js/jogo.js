@@ -1,4 +1,5 @@
 //Declaração de váriaveis
+const configJogo = JSON.parse(localStorage.getItem("configJogo"));
 let nroAleatorio = document.getElementById("nroAleatorio");
 let temporizador;
 let tempoDificuldade = 2000; //Setei inciamente como 2s
@@ -6,8 +7,27 @@ let totalPares = 0;
 let nroTentativas = 0;
 let nroAcertos = 0;
 let nroErros = 0;
+let jaClicou = false; // Controla se o jogador já clicou no número atual
 
 //Eventos
+//Prof Dr Wilton, Pesquisa da internet do evento página
+document.addEventListener("DOMContentLoaded", function (){
+    
+    if(!configJogo?.usuarioLogado){
+        window.location.assign("index.html");
+        return;
+    }
+    
+    if (configJogo.usuarioLogado == null || configJogo.usuarioLogado == ""){
+         alertWifi(`Que pena, você precisa logar antes para jogar!`, false, 0, "", 30, "index.html");
+         return;
+    }
+
+    document.getElementById("txtUsuario").innerText = configJogo.usuarioLogado.toUpperCase();
+
+
+})
+
 document.getElementById("btnPlay").addEventListener("click", function (){
     //chapa o play
     // setTimeout(play(), 1000);
@@ -26,6 +46,10 @@ document.getElementById("dificuldade").addEventListener("change", function (){
 
 //ao clicar no número vamos informar se é par ou impar
 document.getElementById("nroAleatorio").addEventListener("click", function (e){
+    
+    if (jaClicou) return;
+    console.log(jaClicou)
+    jaClicou = true;
 
     //Qual foi o elemnento que diparou esse e evento
     //target é disparato
@@ -41,6 +65,7 @@ document.getElementById("nroAleatorio").addEventListener("click", function (e){
     jogo(e.target.innerHTML);
 
     play();
+    
 });
 
 //Stop, para o jogo, exite o resultado e volta para tela de login
@@ -54,7 +79,7 @@ document.getElementById("btnStop").addEventListener("click", function (){
     let erros = document.getElementById("nroErros").innerText;
     let acertos = document.getElementById("nroAcertos").innerText;
 
-     alertWifi(`Você acerto ${acertos} de ${par} números pares exibitos!`, false, 0, "", 30, "login.html");
+     alertWifi(`Você acerto ${acertos} de ${par} números pares exibidos!`, false, 0, "", 30, "index.html");
 
 })
 
@@ -73,6 +98,7 @@ function play () {
             document.getElementById("nroTotalPares").innerHTML = totalPares;
         }
         nroAleatorio.innerHTML =  num ;
+        jaClicou = false;
     }, tempoDificuldade);
 
 }

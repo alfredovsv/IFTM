@@ -5,19 +5,22 @@ document.getElementById("btnCadastrar").addEventListener("click",function (){
 
     //Valida se username foi preenchido
     if (username == null || String(username).trim()=== ""){
-        alert("Nome de usuário obrigatório!");
+        // alert("Nome de usuário obrigatório!");
+        alertWifi(`Nome de usuário obrigatório!`, false, 0, "", 30, "");
         return;
     }
 
     //Valida se Senhas foram preenchidas foi preenchido
     if (senha == null || String(senha).trim()=== "" || confirmarSenha == null || String(confirmarSenha).trim()=== ""){
-        alert("Campos de senhas obrigatório!");
+        // alert("Campos de senhas obrigatório!");
+        alertWifi(`Campos de senhas obrigatório!`, false, 0, "", 30, "");
         return;
     }
 
     //Valida se a senhas são iguais
     if (senha != confirmarSenha){
-        alert("Confirme os campos de senha, devem ser iguais!");
+        // alert("Confirme os campos de senha, devem ser iguais!");
+        alertWifi(`Confirme os campos de senha, devem ser iguais!`, false, 0, "", 30, "");
         return;
     }
 
@@ -35,7 +38,8 @@ document.getElementById("btnCadastrar").addEventListener("click",function (){
         console.log(username);
         
         if(configJogo.listaUsuarios[i].username == username){
-            alert("Usuário já cadastrado.");
+            // alert("Usuário já cadastrado.");
+            alertWifi(`Usuário já cadastrado.`, false, 0, "", 30, "");
             return;
         }
     }
@@ -46,7 +50,8 @@ document.getElementById("btnCadastrar").addEventListener("click",function (){
     configJogo.listaUsuarios.push(user);
     localStorage.setItem("configJogo", JSON.stringify(configJogo));
 
-    alert("Usuário cadastrado com sucesso!");
+    // alert("Usuário cadastrado com sucesso!");
+    alertWifi(`Usuário cadastrado com sucesso!`, false, 0, "", 30, "index.html");
 
 
 })
