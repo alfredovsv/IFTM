@@ -1,0 +1,84 @@
+PROVA 2 - POO 1 - Sistema de Biblioteca
+Alunos: Felipe Nogueira Furtado e Alfredo Vieira
+INCONSISTÊNCIAS ENCONTRADAS NA MODELAGEM / DESCRIÇÃO E COMO FORAM TRATADAS
+==========================================================================
+
+A) ERROS DE ESCRITA NO DIAGRAMA (impediriam compilar se copiados)
+ 1. Biblioteca: -funcionarios:List<Funcionarios>
+    A classe se chama Funcionario (singular). Corrigido para List<Funcionario>.
+ 2. Biblioteca: +gerarRelatorioDevedores():List>Aluno>
+    Sinal trocado. Corrigido para List<Aluno>.
+ 3. Multa: -paga:booblean
+    Tipo inexistente. Corrigido para boolean.
+ 4. BibliotecaException: +BbliotecaException(String)
+    O construtor precisa ter EXATAMENTE o nome da classe. Corrigido para
+    BibliotecaException(String). Também falta indicar a herança: para ser
+    uma exceção, a classe precisa de "extends Exception".
+
+B) ERROS DE MODELAGEM / CONVENÇÃO
+ 5. Biblioteca: devolverLivro(int) e Livro: devolverExemplar() estão SEM o
+    símbolo de visibilidade (+). Como são usados por outras classes, foram
+    implementados como public.
+ 6. Emprestimo: -Multa:Multa -> nome de atributo começando com maiúscula
+    (fora da convenção Java). Implementado como "multa".
+ 7. BibliotecaUtil: +validarTexto():boolean não recebe parâmetro, então não
+    há texto para validar. Implementado como validarTexto(String).
+ 8. Biblioteca usa Boolean (classe wrapper) em alunoPossuiPendencias e
+    realizarEmprestimo, enquanto o resto do diagrama usa boolean (primitivo).
+    Funciona, mas é inconsistente. Mantido como no diagrama.
+ 9. Biblioteca tem listas de Aluno e Livro (List<Aluno>, List<Livro>), mas o
+    diagrama NÃO desenha a relação entre Biblioteca e essas classes.
+    Essa relação deveria ser uma AGREGAÇÃO (losango vazio do lado da
+    Biblioteca): a Biblioteca "tem" alunos e livros, mas eles existem
+    independentemente dela (o aluno pertence à escola, e o livro é criado
+    fora e entregue por cadastrarLivro(Livro), como Time e Atleta).
+    Obs.: no código, os alunos e os 5 livros iniciais são criados no
+    construtor da Biblioteca só para ter dados de teste, porque o diagrama
+    não tem método para cadastrar alunos (ver item 17).
+10. Multa está ligada a Emprestimo por AGREGAÇÃO (losango vazio), mas a multa
+    é criada dentro do empréstimo (registrarDevolucao) e só existe por causa
+    dele: o mais adequado seria COMPOSIÇÃO (losango cheio).
+11. Emprestimo: -totalEmprestimos:int conta TODOS os empréstimos
+    ("Total Empréstimos Históricos"), então precisa ser static (sublinhado).
+    Implementado como static.
+12. App: acessoBiblioteca() e acessoAluno() não recebem parâmetros e são
+    chamados pelo main, então precisam ser static e compartilhar a Biblioteca
+    e o Scanner por atributos static da classe App.
+13. Nenhum método declara "throws BibliotecaException", mas a exceção só faz
+    sentido se algum método a lançar. Foi usada em cadastrarLivro (ISBN
+    repetido), realizarEmprestimo (aluno/livro inexistente, sem exemplares,
+    aluno com pendência) e devolverLivro (empréstimo inexistente ou já
+    devolvido).
+
+13a. OBSERVAÇÃO (não é erro): Biblioteca -> Funcionario está como
+    COMPOSIÇÃO (losango cheio). É defensável: o Funcionario representa o
+    cadastro de acesso ao sistema da biblioteca, que só existe dentro dela,
+    e no código a Biblioteca cria e gerencia os funcionários. Porém, vendo o
+    funcionário como PESSOA, que existe independentemente da biblioteca (ele
+    é da escola), a relação poderia ser AGREGAÇÃO, com o mesmo raciocínio
+    usado para o Aluno (item 9). Mantido como composição, conforme o
+    diagrama.
+
+C) FUNCIONALIDADES DA DESCRIÇÃO SEM MÉTODO NO DIAGRAMA
+14. Relatório de Livros: não há método na Biblioteca para gerá-lo.
+15. Consultar Acervo por título ou autor: só existe buscarLivroPorISBN.
+16. Meus Empréstimos e Multas (modo aluno): não há método para listar os
+    empréstimos de um aluno.
+    -> Para 14, 15 e 16 foram criados os getters NECESSÁRIOS getAcervo() e
+       getEmprestimos() na Biblioteca, e o App percorre essas listas.
+17. Não há como cadastrar alunos nem funcionários (nenhum método no
+    diagrama). Eles foram pré-cadastrados no construtor da Biblioteca
+    (composição: a Biblioteca cria seus funcionários).
+18. gerarRelatoriosUsuariosNomes(): o nome diz "Nomes" (sugere List<String>)
+    e está no plural "Relatorios", diferente de gerarRelatorioDevedores.
+    Mantido o nome e o retorno List<Aluno> do diagrama.
+19. O enunciado não informa o nome do projeto nem do pacote, apesar da regra
+    "use os nomes indicados". Usado: projeto prova2_FelipeNogueira, pacote
+    biblioteca.
+
+DADOS DE TESTE (pré-cadastrados)
+ Funcionários: F01 / senha 1234  (Ana Costa)   F02 / senha abcd (Carlos Lima)
+ Alunos: A01 Lucas Silva | A02 Maria Oliveira | A03 Pedro Souza
+ Livros 101 a 105 (os mesmos do Relatório 1 do enunciado)
+ Lucas está com Clean Code; Pedro devolveu com 3 dias de atraso (multa R$ 6,00)
+ -> reproduz exatamente os 3 relatórios de exemplo.
