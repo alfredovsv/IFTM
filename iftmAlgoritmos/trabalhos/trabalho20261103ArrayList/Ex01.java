@@ -1,7 +1,7 @@
 import java.util.Scanner;
 import java.util.ArrayList;
 
-public class Main
+public class Ex01
 {
     public static void main(String args[]){
         Scanner s = new Scanner (System.in);

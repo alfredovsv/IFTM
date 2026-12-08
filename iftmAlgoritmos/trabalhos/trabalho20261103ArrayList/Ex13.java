@@ -2,7 +2,7 @@ import java.util.Scanner;
 import java.util.ArrayList;
 import java.util.Collections;
 
-public class Main
+public class Ex13
 {
     public static void main(String args[]){
         Scanner s = new Scanner (System.in);
